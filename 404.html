@@ -1,128 +1,96 @@
-<!DOCTYPE html>
-<html lang="th">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>งือออ... หลงทางเหรอออ</title>
-    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;700&family=Mali:wght@500;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --primary-pink: #FFB7B2;
-            --soft-white: #FFF9F9;
-            --heart-red: #FF6B6B;
-            --text-gray: #707070;
-            --pastel-yellow: #FFFFD1;
-        }
+<!doctype html>
+<html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>404 | เจ้าตูบหลงทาง</title>
+<style>
+body{margin:0;background:#fffaec;color:#482f27;text-align:center;font-family:"Noto Sans Thai",Tahoma,sans-serif;display:grid;place-items:center;min-height:100svh}main{width:min(96%,740px);padding:32px 0}svg{display:block;width:100%;overflow:visible}h1{font-size:clamp(26px,5vw,40px);margin:20px 0 6px;line-height:1.45}p{font-size:clamp(15px,3vw,18px);color:#775c50;margin:0 auto 26px;line-height:1.8;text-wrap:balance}a{display:inline-flex;align-items:center;gap:10px;background:#197463;padding:13px 29px;border-radius:40px;color:white;font-weight:bold;text-decoration:none;font-size:18px;box-shadow:0 4px #104f46;transition:.2s}a:hover{transform:translateY(-3px)}a:active{transform:translateY(3px);box-shadow:none}a svg{width:22px}
+#pup{transform-origin:350px 240px;animation:jump 4s infinite}#eyes{transform-origin:350px 176px;animation:blink 4s infinite}.zap{animation:spark 4s infinite}.cloud{animation:drift 7s infinite alternate ease-in-out}
+@keyframes drift{to{transform:translateX(22px)}}@keyframes blink{0%,21%,25%,80%,84%,100%{transform:scaleY(1)}23%,82%{transform:scaleY(.05)}}
+@keyframes jump{0%,100%,74%{transform:none}30%{transform:rotate(-7deg)}45%{transform:scale(1.05,.9)}55%,60%{transform:translateY(-32px) rotate(4deg)}57%,63%{transform:translateY(-32px) rotate(-4deg)}70%{transform:scale(1.06,.91)}}
+@keyframes spark{0%,49%,68%,100%{opacity:0}52%,64%{opacity:1}58%{opacity:.2}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            background-color: var(--soft-white);
-            height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-family: 'Mali', cursive;
-            color: var(--text-gray);
-            overflow: hidden;
-            background-image: linear-gradient(#f0f0f0 1px, transparent 1px), linear-gradient(90deg, #f0f0f0 1px, transparent 1px);
-            background-size: 30px 30px;
-        }
-
-        .container {
-            text-align: center;
-            padding: 40px;
-            background: rgba(255, 255, 255, 0.9);
-            border-radius: 50px;
-            box-shadow: 0 20px 50px rgba(255, 183, 178, 0.3);
-            max-width: 500px;
-            border: 8px solid #FFE4E1;
-            position: relative;
-        }
-
-        .error-num {
-            font-size: 8rem;
-            font-weight: 700;
-            color: var(--primary-pink);
-            line-height: 1;
-            margin-bottom: 10px;
-            display: inline-block;
-            animation: bounceIn 1s ease-out;
-        }
-
-        h1 {
-            font-size: 1.8rem;
-            color: var(--heart-red);
-            margin-bottom: 15px;
-        }
-
-        .description {
-            font-size: 1.1rem;
-            line-height: 1.6;
-            margin-bottom: 25px;
-            font-family: 'Sarabun', sans-serif;
-            color: #888;
-        }
-
-        .chat-box {
-            background-color: var(--pastel-yellow);
-            padding: 18px;
-            border-radius: 25px;
-            margin-bottom: 30px;
-            border: 2px dashed #FFD1DC;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transform: rotate(-1deg);
-        }
-
-        .btn-back {
-            display: inline-block;
-            padding: 15px 45px;
-            background: linear-gradient(to right, #FFB7B2, #FF9AA2);
-            color: white;
-            text-decoration: none;
-            border-radius: 35px;
-            font-weight: 700;
-            font-size: 1.1rem;
-            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            box-shadow: 0 10px 0px #FF858F;
-        }
-
-        .btn-back:hover {
-            transform: translateY(5px);
-            box-shadow: 0 5px 0px #FF858F;
-        }
-
-        @keyframes bounceIn {
-            0% { transform: scale(0.3); opacity: 0; }
-            50% { transform: scale(1.05); }
-            70% { transform: scale(0.9); }
-            100% { transform: scale(1); opacity: 1; }
-        }
-    </style>
-</head>
-<body>
-
-    <div class="container">
-        <div class="error-num">404</div>
-        <h1>โอ๊ะโอ... หลงทางเหรอออ</h1>
-        
-        <p class="description">
-            หน้านี้สงสัยจะโดนลักพาตัวไปแล้วงับ <br>
-            หาเท่าไหร่ก็ไม่เจอเลยยย งืออออ
-        </p>
-
-        <div class="chat-box">
-            <span>งั้นถ้ามีปัญหา ลองคุยกับแชททางซ้ายมั้ยยย อีกแป๊บเดียวเดี๋ยวน้องก็ขึ้นมาแล้วนะ!</span>
-        </div>
-
-        <a href="/" class="btn-back">กลับหน้าแรกกันเถอะ!</a>
-    </div>
+body{transition:background .5s}body.on{background:#fff2bc}.on #digit,.on #pup{filter:drop-shadow(0 0 9px #ffcd53)}.on #pup,.pet #pup{animation:none}.on .zap{display:none}
+#left,#right{transition:transform .28s}.on #left{transform:translateX(21px)}.on #right{transform:translateX(-21px)}
+#face,#plug,button{cursor:pointer;touch-action:manipulation}
+.pet #eyes{opacity:0}#happy{opacity:0}.pet #happy{opacity:1}
+nav{display:flex;justify-content:center;gap:9px;margin:2px 0 22px}button{border:1.5px solid #dfcbb4;background:#fffdf6;color:#633d2c;font:inherit;font-size:15px;font-weight:bold;padding:9px 15px;border-radius:24px}button:hover,button[aria-pressed=true]{background:#ffe1bd;border-color:#ebad74}main{position:relative}i{position:absolute;color:#ef5776;pointer-events:none;font: bold 27px Arial;animation:float 1.15s ease-out forwards;z-index:2}
+@keyframes float{to{transform:translate(var(--x),-100px) rotate(var(--a));opacity:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}i{display:none}}
+</style>
+<main>
+<svg viewBox="0 0 700 325" role="group" aria-label="404 น้องหมาแจ็ครัสเซลล์กับปลั๊กที่หลุดออกจากกัน" stroke="#482f27" stroke-linecap="round" stroke-linejoin="round" stroke-width="5">
+<defs>
+<path id="four" d="M173 80Q180 69 194 69H222Q239 69 239 86V185H249Q262 185 262 199V214Q262 227 249 227H239V254Q239 269 223 269H204Q189 269 189 254V227H112Q98 227 98 212V197Q98 190 104 182ZM189 131L152 185H189Z" fill-rule="evenodd"/>
+<g id="digit"><use href="#four" y="7" fill="#277765"/><use href="#four" fill="#76cdb1"/><path d="M171 108L182 91Q185 86 193 86H202" stroke="#ceffdc" stroke-width="7" fill="none"/></g>
+<g id="grass" fill="#a2cd7e" stroke-width="3"><path d="M0 0C-34-18-21-35-7-15C-15-53 10-46 7-17C21-39 38-14 12 0"/></g>
+</defs>
+<ellipse cx="350" cy="282" rx="301" ry="21" fill="#f2e7ca" stroke="none"/>
+<g fill="#fff" stroke="#eadcbf" stroke-width="3" class="cloud"><path d="M42 116a15 15 0 0 1 14-28a28 28 0 0 1 55 1a14 14 0 0 1 8 27Z"/><path d="M543 54q-18-23 10-25q22-45 44 0q30 0 18 25Z"/></g>
+<use href="#grass" x="87" y="278"/><use href="#grass" x="609" y="278"/>
+<use href="#digit"/><use href="#digit" x="340"/>
+<g fill="#ffbc41" stroke-width="3"><path d="M271 47q3 17 16 19q-13 4-16 19q-4-15-16-19q13-2 16-19Z"/><path d="M635 152l5 13 11 5-11 4-5 14-5-14-11-4 11-5Z"/></g>
+<g id="pup">
+<path fill="white" d="M294 260Q282 182 350 180Q418 182 406 260Z"/>
+<rect x="295" y="212" width="110" height="23" rx="10" fill="#ff815e"/><circle cx="350" cy="237" r="12" fill="#ffc640"/>
+<path fill="#fffef9" d="M350 87C289 87 283 124 269 163C245 236 455 236 431 163C417 124 411 87 350 87Z"/>
+<path fill="#df8846" stroke="none" d="M355 90Q411 86 426 155C422 201 364 186 367 152Q372 110 355 90"/>
+<path fill="#ba6939" d="M308 106Q288 74 255 117Q232 154 267 164Q281 167 286 146ZM392 106Q412 74 445 117Q468 154 433 164Q419 167 414 146Z"/>
+<path id="happy" d="M300 160q10-17 20 0M380 160q10-17 20 0" fill="none"/><g id="eyes" fill="#432921" stroke="none"><ellipse cx="310" cy="156" rx="9" ry="12"/><ellipse cx="390" cy="156" rx="9" ry="12"/><g fill="white"><circle cx="307" cy="152" r="3"/><circle cx="387" cy="152" r="3"/></g></g>
+<path d="M290 178h14m92 0h14" stroke="#ffad9c" stroke-width="10"/>
+<path d="M340 188v9a10 10 0 0 0 20 0v-9" fill="#ff8c8e" stroke-width="4"/>
+<path d="M331 184q9 12 19-2q10 14 19 2M350 182v-8" fill="#fff" stroke-width="4"/><path d="M340 168Q350 163 360 168Q350 186 340 168" fill="#482f27"/>
+</g>
+<path d="M20 290C120 325 208 242 242 281S160 312 207 279Q242 257 307 270M393 270C517 241 552 319 680 283" fill="none" stroke-width="9"/>
+<g fill="#ff9067"><g id="left"><path d="M329 262h13m-13 16h13" stroke-width="6"/><rect x="284" y="252" width="45" height="36" rx="9"/></g><g id="right"><rect x="371" y="252" width="45" height="36" rx="9"/></g></g>
+<g fill="white"><rect x="257" y="237" width="46" height="39" rx="18"/><rect x="397" y="237" width="46" height="39" rx="18"/><path d="M273 274v-8m13 8v-8m127 8v-8m13 8v-8" stroke-width="3"/></g>
+<g class="zap" fill="#ffdc39" stroke-width="3"><path d="M361 245l-14 24h10l-6 24 17-29h-10Z"/><path d="M302 30l20 15-12 4 15 19-30-20 13-4ZM410 23l-25 23 15 1-12 19 27-26-13-1Z"/></g>
+<g fill="transparent" stroke="none" aria-hidden="true"><ellipse id="face" cx="350" cy="142" rx="105" ry="97"/><rect id="plug" x="250" y="232" width="200" height="85"/></g></svg>
+<nav><button id="pat">🐾 ลูบหัวน้อง</button><button id="power" aria-pressed="false">⚡ เสียบปลั๊ก</button></nav>
+<h1>อุ๊บส์… หน้านี้หายไปไหนนะ?</h1>
+<p aria-live="polite">น้องดมตามกลิ่นจนทั่วแล้ว ก็ยังหาหน้านี้ไม่เจอเลย</p>
+<a href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 10L12 2 21 10V21H15V14H9V21H3Z"/></svg>พาน้องกลับบ้าน</a>
+</main>
+<script>
+const link=document.querySelector('a'),title=document.querySelector('h1'),message=document.querySelector('p');
+const get=id=>document.getElementById(id),body=document.body,scene=document.querySelector('main>svg'),main=document.querySelector('main');
+let count=0,timer;
+const original=message.textContent;
+function burst(symbol,y){
+ for(let i=0;i<8;i++){
+ const el=document.createElement('i');el.textContent=symbol;el.setAttribute('aria-hidden','true');
+ el.style.cssText='left:calc(50% - 12px);top:'+(scene.getBoundingClientRect().top-main.getBoundingClientRect().top+scene.clientHeight*y)+'px;--x:'+((i-3.5)*30)+'px;--a:'+((i-3.5)*12)+'deg;animation-delay:'+Math.random()*.19+'s';
+ main.append(el);setTimeout(()=>el.remove(),1450)
+ }
+}
+function speak(line){
+ clearTimeout(timer);message.textContent=line;
+ timer=setTimeout(()=>{body.classList.remove('pet');message.textContent=link.dataset.home==='yes'?'ขอบคุณที่พาน้องกลับมานะ ขอแตะมือทีนึง 🐾':original},2300)
+}
+get('pat').onclick=get('face').onclick=()=>{
+ body.classList.add('pet');burst('♥',.32);
+ speak(['งื้อออ… ลูบอีกนิดได้มั้ย 🥺','หูข้างซ้ายด้วยค้าบบบ 🐶','ลูบครบสามทีแล้ว รับตำแหน่งคนโปรดไปเลย! 💗'][count++%3])
+};
+get('power').onclick=get('plug').onclick=()=>{
+ body.classList.remove('pet');
+ const on=body.classList.toggle('on');
+ get('power').setAttribute('aria-pressed',String(on));get('power').textContent=on?'⚡ ถอดปลั๊ก':'⚡ เสียบปลั๊ก';
+ if(on)burst('✦',.77);
+ speak(on?'ไฟมาแล้ว! แต่หน้าที่หายไปยังไม่มาเลยแฮะ 😅':'อ้าว… ใครถอดปลั๊กน้องอีกแล้ว 🐾')
+};
+function look(e){
+ const r=scene.getBoundingClientRect();
+ get('eyes').style.translate=Math.max(-6,Math.min(6,((e.clientX-r.left)/r.width-.5)*20))+'px '+Math.max(-5,Math.min(5,((e.clientY-r.top)/r.height-.48)*13))+'px';
+}
+window.addEventListener('pointermove',look);window.addEventListener('pointerdown',look);
+if(location.hostname==='ponrakitt.github.io' && location.pathname.startsWith('/myresume/')) link.href='/myresume/';
+if(location.protocol==='file:')link.onclick=e=>{
+e.preventDefault();clearTimeout(timer);body.classList.remove("pet");const home=link.dataset.home!=='yes';
+link.dataset.home=home?'yes':'no';
+title.textContent=home?'ถึงบ้านแล้ว โฮ่ง!':'อุ๊บส์… หน้านี้หายไปไหนนะ?';
+message.textContent=home?'ขอบคุณที่พาน้องกลับมานะ ขอแตะมือทีนึง 🐾':'น้องดมตามกลิ่นจนทั่วแล้ว ก็ยังหาหน้านี้ไม่เจอเลย';
+link.lastChild.textContent=home?'ดูหน้า 404 อีกครั้ง':'พาน้องกลับบ้าน';
+};
+</script>
 <!--Start of Tawk.to Script-->
 <script type="text/javascript">
 var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
@@ -136,5 +104,4 @@ s0.parentNode.insertBefore(s1,s0);
 })();
 </script>
 <!--End of Tawk.to Script-->
-</body>
 </html>
