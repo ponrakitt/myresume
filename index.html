@@ -3,6 +3,16 @@ window.addEventListener('contextmenu', event => event.preventDefault(), true);
 window.addEventListener('keydown', event => {
   if (event.key === 'F12' || event.code === 'F12') event.preventDefault();
 }, true);
+
+function allowSelection(target){
+ return target?.isContentEditable || target?.closest?.('input, textarea, [role="textbox"], [contenteditable="true"]')
+}
+window.addEventListener('selectstart', e=>{
+ if(!allowSelection(e.target))e.preventDefault()
+},true)
+window.addEventListener('keydown', e=>{
+ if((e.ctrlKey||e.metaKey)&&!e.altKey&&(e.code==='KeyA'||e.key?.toLowerCase()==='a')&&!allowSelection(e.target))e.preventDefault()
+},true)
 </script><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ponrakit L. — Digital Portfolio</title><meta name="description" content="Materials science and digital fabrication projects by Ponrakit L.">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" /><style>
 *{box-sizing:border-box}
@@ -119,6 +129,8 @@ html[data-fest] main a{--tint:color-mix(in srgb,var(--blue) 20%,var(--paper));--
 html[data-fest] main a:nth-child(2){--tint:var(--mist)}
 #festivalBadge{display:block;font-size:14px;font-weight:600;letter-spacing:.02em;color:var(--blue);margin-bottom:10px}
 #festivalBadge:empty{display:none}
+body,body *{-webkit-user-select:none;user-select:none}
+body :is(input,textarea,[role="textbox"],[contenteditable="true"]),body :is([contenteditable="true"],[role="textbox"]) *{-webkit-user-select:text;user-select:text}
 </style></head><body><div id="progress"></div><nav><b>PL<span>.</span></b><a href="https://ponrakit.com/#work">Projects</a><a href="https://ponrakit.com/#career">Experience</a><a href="https://ponrakit.com/#contact">Contact ↘</a><button id="theme" aria-label="Dark mode" title="Toggle theme">◐</button></nav><aside hidden id="maintenanceModal">    <div class="modal-content">
       <h2>System Maintenance</h2>
       <p>Weekly update in progress.</p>
