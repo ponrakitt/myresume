@@ -1,86 +1,181 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ponrakit L. — Digital Portfolio</title><meta name="description" content="Materials science and digital fabrication projects by Ponrakit L.">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ponrakit L. — Digital Portfolio</title><meta name="description" content="Materials science and digital fabrication projects by Ponrakit L.">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" /><style>
-body{padding-bottom:100px}.tools,#player{display:flex;align-items:center;flex-wrap:wrap;gap:10px;font-size:13px}.tools{justify-content:space-between;margin-top:16px}#event-widget{border-radius:24px;padding:6px 12px}#player{margin-top:22px;background:#183934;color:white;padding:12px 16px;border-radius:18px}#player button{cursor:pointer;background:#c5f478;color:#183934;border:none;border-radius:25px;padding:10px 14px}#song{flex:1;min-width:120px;overflow-wrap:anywhere}input{accent-color:#c5f478}#maintenanceModal{background:#ffe2b9;padding:14px}
+*{box-sizing:border-box}
+html{--paper:#fcfcfb;--ink:#161719;--muted:#585e68;--line:#dedfe3;--blue:#294ae8;--wash:#f0f2f6;scroll-behavior:smooth;scroll-padding-top:32px}
+html.dark{--paper:#121316;--ink:#f6f7fc;--muted:#b7bcc9;--line:#363840;--blue:#99b1ff;--wash:#20232a}
+body{width:min(1090px,89%);margin:auto;padding-bottom:100px;background:var(--paper);color:var(--ink);font:16px/1.55 Arial,sans-serif;transition:background .3s,color .3s}
+a,button{color:inherit;text-decoration:none;transition:color .22s,background .22s,transform .22s}
+button,summary{cursor:pointer}
+a:hover,summary:hover,nav a:focus-visible{color:var(--blue)}
+nav,.row,.tools,footer{display:flex;align-items:center;gap:clamp(12px,3vw,36px);flex-wrap:wrap}
+nav{padding:24px 0;font-size:14px;border-bottom:1px solid var(--line)}
+nav b{margin-right:auto;font-size:24px;letter-spacing:-2px}
+button{background:none;border:1px solid var(--line);border-radius:50%;width:38px;height:38px;font-size:21px}
+button:hover,.pill:hover{background:var(--blue);color:var(--paper)}
+header{position:relative;padding:clamp(60px,8vw,112px) 0;isolation:isolate}
+label,small,.tools,footer{font:12px/1.55 Consolas,monospace;letter-spacing:.04em}
+label,small,h1 span,nav b span{color:var(--blue)}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(48px,10vw,125px);letter-spacing:-.082em;line-height:1;margin:19px 0 24px}
+header p{font-size:clamp(16px,1.6vw,21px);letter-spacing:-.03em}
+.pill{display:inline-block;padding:9px 18px;border:1px solid var(--line);border-radius:28px;font-size:14px}
 
-*{box-sizing:border-box}body{margin:auto;width:min(1120px,90%);background:#f6f5ef;color:#182727;font:16px/1.55 Arial,sans-serif}nav,section,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}nav,footer{padding:22px 0;border-bottom:1px solid #bbc2bc}a{color:inherit;text-decoration:none}a:hover,summary:hover{color:#007664}b,label,small,nav,footer{font: bold 12px/1.5 Consolas,monospace;letter-spacing:.07em;text-transform:uppercase}b{background:#183934;color:#ceff78;padding:10px;border-radius:50%}header{padding:62px 0 52px}h1{font-size:clamp(49px,10vw,136px);line-height:1;letter-spacing:-.08em;margin:16px 0}h1 span,label{color:#087461}header p{font-size:clamp(17px,2vw,24px);margin:0}.pill{background:#c5f478;border-radius:40px;padding:13px 22px;font-weight:bold}h2{letter-spacing:-.045em;font-size:30px;margin:0 0 18px}main{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}article{background:white;border-radius:18px;overflow:hidden;height:100%;transition:transform .25s}main a:hover article{transform:translateY(-5px)}svg{display:block;width:100%;background:#143d38;color:#cbfa88}main a:nth-child(2) svg{background:#303568;color:#bdbaff}main a:last-child svg{background:#602f24;color:#ffad79}article div{padding:22px}h3{font-size:21px;letter-spacing:-.04em;margin:7px 0}article p{margin:0;color:#546363;font-size:15px}section{border-top:1px solid #bbc2bc;margin-top:48px;padding-top:32px;align-items:start}section div{width:64%}summary{cursor:pointer}footer{margin-top:50px;border-top:1px solid #bbc2bc}footer a{text-decoration:underline}details{margin:16px 0} @media(max-width:760px){main{grid-template-columns:1fr}section div{width:100%}nav{gap:10px;font-size:10px}header{padding:42px 0}section{gap:0}ul{padding-left:18px}}
-</style><nav><b>PL</b><a href="#work">Projects</a><a href="#career">Experience</a><a href="#contact">Contact ↘</a></nav><div class="tools"><time id="datetime"></time>  <div id="event-widget">
-    <i id="event-icon" class="fas fa-calendar-alt"></i>
-    <span id="event-timer-text">Loading...</span>
-  </div></div><aside hidden id="maintenanceModal">    <div class="modal-content">
+
+h2{font-size:25px;font-weight:500;letter-spacing:-.045em}
+#work{padding:20px 0;border-top:1px solid var(--line)}
+main{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+article{overflow:hidden}
+article svg{display:block;width:100%;color:var(--muted);background:var(--wash);border-radius:8px;transition:color .4s,background .4s}
+article g.art{transform-origin:center;transition:transform .55s}
+main a:is(:hover,:focus-visible) svg{color:var(--paper);background:var(--blue)}
+main a:is(:hover,:focus-visible) g.art{transform:scale(1.09) rotate(-3deg)}
+article div{padding:18px 0}small:after{content:'↗';float:right;font-size:18px}
+h3{font-size:21px;line-height:1.2;letter-spacing:-.04em;margin:9px 0}
+p,ul,details,footer,.tools{color:var(--muted)}
+article p,body>p,details{font-size:14px}
+section{display:grid;grid-template-columns:36% 1fr;border-top:1px solid var(--line);padding:42px 0;margin-top:36px;gap:16px}
+ul{padding-left:18px}li::marker{color:var(--blue)}
+#contact p{margin-top:22px;font-size:15px}
+.tools,footer{justify-content:space-between;gap:12px;margin-top:26px}
+#event-widget{padding:6px 12px;border-radius:24px}
+footer{border-top:1px solid var(--line);padding:20px 0}
+#maintenanceModal{padding:18px;background:var(--wash)}
+#progress{position:fixed;inset:0 0 auto;height:3px;background:var(--blue);transform-origin:left;transform:scaleX(0);z-index:5}
+@media(max-width:760px){main,section{grid-template-columns:1fr}nav{font-size:12px;gap:10px}nav b{font-size:19px}button{width:32px;height:32px}h1{font-size:13vw}header .row{gap:16px}header p{width:100%}section{margin-top:16px;padding:26px 0}main{gap:24px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+
+html{--paper:#fff;--ink:#1d1d1f;--muted:#626266;--line:#dedee1;--blue:#0066cc;--wash:#f5f5f7;scroll-padding-top:84px}
+html.dark{--paper:#000;--ink:#f5f5f7;--muted:#b2b2b8;--wash:#1c1c1e;--blue:#58aaff}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--paper) 84%,transparent);backdrop-filter:blur(22px) saturate(170%);-webkit-backdrop-filter:blur(22px);padding:10px 0;font-size:13px;font-weight:500}
+#progress{z-index:6;height:2px}
+nav b span,h1 span{color:inherit}
+button{border:none;background:var(--wash)}
+header{text-align:center;padding:clamp(68px,9vw,122px) 0}
+header .row{flex-direction:column;gap:28px}
+label,small,.tools,footer{font-family:inherit;letter-spacing:0}
+label{font-size:17px;font-weight:600;color:var(--muted)}
+h1{font-size:clamp(48px,10vw,116px);font-weight:650;letter-spacing:-.065em;margin:12px 0 16px;background:linear-gradient(150deg,var(--ink) 40%,var(--muted) 75%);background-clip:text;-webkit-background-clip:text;color:transparent}
+header p{font-size:clamp(20px,2.4vw,31px);font-weight:500;line-height:1.22;text-wrap:balance}
+.pill{background:#0071e3;color:white;border:none;font-size:16px;padding:11px 23px}
+.pill:hover{background:#0066cc;color:white;transform:translateY(-2px)}
+#work{border:0;padding:0 0 24px}
+h2{font-size:clamp(30px,3.5vw,44px);font-weight:650;line-height:1.12}
+article{border-radius:26px;background:var(--wash);height:100%;transition:transform .4s,box-shadow .4s}
+article div{padding:24px 25px 30px}
+article svg,main a:is(:hover,:focus-visible) svg{border-radius:0;background:radial-gradient(ellipse at 50% 10%,var(--paper),transparent 85%),var(--tint);color:var(--stroke)}
+main a{--tint:#d7e6f8;--stroke:#29537e}
+main a:nth-child(2){--tint:#e7dff5;--stroke:#65518b}
+main a:nth-child(3){--tint:#d5eae6;--stroke:#346e68}
+.dark main a{--tint:#192e49;--stroke:#a0ceff}
+.dark main a:nth-child(2){--tint:#322944;--stroke:#d3bffa}
+.dark main a:nth-child(3){--tint:#163532;--stroke:#abe1d7}
+g.art{filter:drop-shadow(0 6px 6px #12224223)}
+main a:is(:hover,:focus-visible) article{transform:translateY(-5px);box-shadow:0 15px 36px #16264812}
+main a:is(:hover,:focus-visible) g.art{transform:scale(1.06)}
+small{font-size:13px;font-weight:600}
+h3{color:var(--ink);font-size:23px;font-weight:600}
+section{margin-top:60px}
+@media(max-width:760px){nav{font-size:12px}h1{font-size:14vw}header p{max-width:340px}section{margin-top:36px}#contact .pill{font-size:14px}}
+#event-widget{background:var(--wash);color:var(--ink)}#event-icon{color:var(--blue);margin-right:5px}
+main a{perspective:900px}
+main article{position:relative}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+main a:hover article{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-5px);transition:transform .14s}
+article:after{content:"";pointer-events:none;position:absolute;inset:0;background:radial-gradient(circle at var(--x) var(--y),#ffffff38,transparent 44%);opacity:0}
+a:hover article:after{opacity:1}}
+dialog{color:var(--ink);background:var(--paper);width:min(92vw,580px);padding:0;border:0;border-radius:26px;max-height:90dvh}
+dialog::backdrop{background:#10132085;backdrop-filter:blur(12px)}
+body:has(dialog[open]){overflow:hidden}
+dialog svg{display:block;width:100%;height:min(32dvh,290px);color:var(--blue);background:var(--wash)}
+#closeView{position:absolute;right:14px;top:14px;background:var(--paper)}
+#info{padding:clamp(18px,4vw,32px)}
+#info h2{font-size:clamp(24px,4vw,34px);margin:12px 0}
+#info .row{gap:10px;margin-top:22px}
+#info a{margin-right:auto}
+#copy{width:auto;border-radius:25px;font-size:14px;padding:0 15px;margin:6px}
+@media(prefers-reduced-motion:no-preference){dialog[open]{animation:appear .34s ease-out}
+@keyframes appear{from{opacity:0;transform:translateY(15px) scale(.96)}}}
+</style></head><body><div id="progress"></div><nav><b>PL<span>.</span></b><a href="https://ponrakit.com/#work">Projects</a><a href="https://ponrakit.com/#career">Experience</a><a href="https://ponrakit.com/#contact">Contact ↘</a><button id="theme" aria-label="Dark mode" title="Toggle theme">◐</button></nav><aside hidden id="maintenanceModal">    <div class="modal-content">
       <h2>System Maintenance</h2>
       <p>Weekly update in progress.</p>
       <div id="countdown">00:00:00</div>
-      <p style="font-size: 0.8rem; opacity: 0.6;">Expected back by 04:00 AM</p></aside>
-<header><label>● &nbsp; Digital Portfolio</label><h1>Ponrakit L<span>.</span></h1><div class="row"><p>Materials science &amp; digital fabrication</p><a class="pill" href="https://ponrakit.com/Ponrakit_resume.pdf">Resume ↓</a></div><div id="player"><audio id="lofiAudio"></audio><input hidden multiple type="file" accept="audio/*" id="tracks"><button onclick="document.getElementById('tracks').click()">＋ Music</button><span id="song">Choose audio files from your device</span><button id="playPauseBtn">Play</button><button id="nextTrack">Next</button><button id="toggleMute">Mute</button>        <input type="range" id="volumeSlider" min="0" max="1" step="0.01" value="0.1" title="Volume"></div></header>
-<h2 id="work">Selected projects</h2><main><a href="https://ponrakit.com/เล่มโปรเจคจบการเตรียมแผ่นนำแสงโดยกระบวน_r 2025-05-22.pdf" target="_blank" rel="noopener"><article><svg aria-hidden="true" viewBox="0 0 300 176" stroke="currentColor" fill="none"><path transform="translate(0 0)" d="M34 62 148 13 266 58 151 108Z" fill="currentColor" fill-opacity=".12"/><path transform="translate(0 7)" d="M34 62 148 13 266 58 151 108Z" fill="currentColor" fill-opacity=".12"/><path transform="translate(0 14)" d="M34 62 148 13 266 58 151 108Z" fill="currentColor" fill-opacity=".12"/><path transform="translate(0 21)" d="M34 62 148 13 266 58 151 108Z" fill="currentColor" fill-opacity=".12"/><path transform="translate(0 28)" d="M34 62 148 13 266 58 151 108Z" fill="currentColor" fill-opacity=".12"/><path transform="translate(0 35)" d="M34 62 148 13 266 58 151 108Z" fill="currentColor" fill-opacity=".12"/><path transform="translate(0 42)" d="M34 62 148 13 266 58 151 108Z" fill="currentColor" fill-opacity=".12"/><path transform="translate(0 49)" d="M34 62 148 13 266 58 151 108Z" fill="currentColor" fill-opacity=".12"/><path transform="translate(0 56)" d="M34 62 148 13 266 58 151 108Z" fill="currentColor" fill-opacity=".12"/><path d="M0 26 150 60 300 20M150 60V0" stroke="white"/></svg><div><small>01 &nbsp; / &nbsp; PDF ↗</small><h3>Light Guide Plate Fabrication</h3><p>Laser Marking & Nanoparticle Coating</p></div></article></a><a href="https://ponrakit.com/เล่มโปรเจคจบการเตรียมแผ่นนำแสงโดยกระบวน_r 2025-05-22.pdf" target="_blank" rel="noopener"><article><svg aria-hidden="true" viewBox="0 0 300 176" stroke="currentColor" fill="none"><g transform="translate(83 5)"><path d="M-20 35H20M-16 35V128a16 16 0 0032 0V35"/><path fill="currentColor" opacity=".65" d="M-12 70h24V128a12 12 0 01-24 0Z"/><path d="M-16 52h8m-8 10h6m-6 10h8"/></g><g transform="translate(150 -12)"><path d="M-20 35H20M-16 35V128a16 16 0 0032 0V35"/><path fill="currentColor" opacity=".65" d="M-12 87h24V128a12 12 0 01-24 0Z"/><path d="M-16 52h8m-8 10h6m-6 10h8"/></g><g transform="translate(217 5)"><path d="M-20 35H20M-16 35V128a16 16 0 0032 0V35"/><path fill="currentColor" opacity=".65" d="M-12 104h24V128a12 12 0 01-24 0Z"/><path d="M-16 52h8m-8 10h6m-6 10h8"/></g></svg><div><small>02 &nbsp; / &nbsp; PDF ↗</small><h3>Chemical Detection System</h3><p>Nitrite & Nitrate Detection via Griess Reagent</p></div></article></a><a href="https://ponrakit.com/เล่มโปรเจคจบการเตรียมแผ่นนำแสงโดยกระบวน_r 2025-05-22.pdf" target="_blank" rel="noopener"><article><svg aria-hidden="true" viewBox="0 0 300 176" stroke="currentColor" fill="none"><path transform="translate(10 -42)" d="M24 0 12 20.785H-12L-24 0 -12 -20.785H12Z" fill="currentColor" fill-opacity="0.0409266179853893"/><circle cx="34" cy="-42" r="3" fill="currentColor"/><path transform="translate(46 -21.215)" d="M24 0 12 20.785H-12L-24 0 -12 -20.785H12Z" fill="currentColor" fill-opacity="0.045332318338356305"/><circle cx="70" cy="-21.215" r="3" fill="currentColor"/><path transform="translate(82 -42)" d="M24 0 12 20.785H-12L-24 0 -12 -20.785H12Z" fill="currentColor" fill-opacity="0.05861161975922656"/><circle cx="106" cy="-42" r="3" fill="currentColor"/><path transform="translate(118 -21.215)" d="M24 0 12 20.785H-12L-24 0 -12 -20.785H12Z" fill="currentColor" fill-opacity="0.07940079933947142"/><circle cx="142" cy="-21.215" r="3" fill="currentColor"/><path transform="translate(154 -42)" d="M24 0 12 20.785H-12L-24 0 -12 -20.785H12Z" fill="currentColor" fill-opacity="0.09059162778969487"/><circle cx="178" cy="-42" r="3" fill="currentColor"/><path transform="translate(190 -21.215)" d="M24 0 12 20.785H-12L-24 0 -12 -20.785H12Z" fill="currentColor" fill-opacity="0.07940079933947142"/><circle cx="214" cy="-21.215" r="3" fill="currentColor"/><path transform="translate(226 -42)" d="M24 0 12 20.785H-12L-24 0 -12 -20.785H12Z" fill="currentColor" fill-opacity="0.05861161975922656"/><circle cx="250" cy="-42" r="3" fill="currentColor"/><path transform="translate(262 -21.215)" d="M24 0 12 20.785H-12L-24 0 -12 -20.785H12Z" fill="currentColor" fill-opacity="0.045332318338356305"/><circle cx="286" cy="-21.215" r="3" fill="currentColor"/><path transform="translate(10 -0.4299999999999997)" d="M24 0 12 20.785H-12L-24 0 -12 -20.785H12Z" fill="currentColor" fill-opacity="0.04323421455956102"/><circle cx="34" cy="-0.4299999999999997" r="3" fill="currentColor"/><path transform="translate(46 20.355)" d="M24 0 12 20.785H-12L-24 0 -12 -20.785H12Z" fill="currentColor" fill-opacity="0.05861161975922656"/><circle cx="70" cy="20.355" r="3" fill="currentColor"/><path transform="translate(82 -0.4299999999999997)" d="M24 0 12 20.785H-12L-24 0 -12 -20.785H12Z" fill="currentColor" fill-opacity="0.10496093595357409"/><circle cx="106" cy="-0.4299999999999997" r="3" fill="currentColor"/><path transform="translate(118 20.355)" d="M24 0 12 20.785H-12L-24 0 -12 -20.785H12Z" fill="currentColor" fill-opacity="0.17752230249289125"/><circle cx="142" cy="20.355" r="3" fill="currentColor"/><path transform="translate(154 -0.4299999999999997)" d="M24 0 12 20.785H-12L-24 0 -12 -20.785H12Z" fill="currentColor" fill-opacity="0.21658213176229232"/><circle cx="178" cy="-0.4299999999999997" r="3" fill="currentColor"/><path transform="translate(190 20.355)" d="M24 0 12 20.785H-12L-24 0 -12 -20.785H12Z" fill="currentColor" fill-opacity="0.17752230249289125"/><circle cx="214" cy="20.355" r="3" fill="currentColor"/><path transform="translate(226 -0.4299999999999997)" d="M24 0 12 20.785H-12L-24 0 -12 -20.785H12Z" fill="currentColor" fill-opacity="0.10496093595357409"/><circle cx="250" cy="-0.4299999999999997" r="3" fill="currentColor"/><path transform="translate(262 20.355)" d="M24 0 12 20.785H-12L-24 0 -12 -20.785H12Z" fill="currentColor" fill-opacity="0.05861161975922656"/><circle cx="286" cy="20.355" r="3" fill="currentColor"/><path transform="translate(10 41.14)" d="M24 0 12 20.785H-12L-24 0 -12 -20.785H12Z" fill="currentColor" fill-opacity="0.046846832276319646"/><circle cx="34" cy="41.14" r="3" fill="currentColor"/><path transform="translate(46 61.925)" d="M24 0 12 20.785H-12L-24 0 -12 -20.785H12Z" fill="currentColor" fill-opacity="0.07940079933947142"/><circle cx="70" cy="61.925" r="3" fill="currentColor"/><path transform="translate(82 41.14)" d="M24 0 12 20.785H-12L-24 0 -12 -20.785H12Z" fill="currentColor" fill-opacity="0.17752230249289125"/><circle cx="106" cy="41.14" r="3" fill="currentColor"/><path transform="translate(118 61.925)" d="M24 0 12 20.785H-12L-24 0 -12 -20.785H12Z" fill="currentColor" fill-opacity="0.331134716662064"/><circle cx="142" cy="61.925" r="3" fill="currentColor"/><path transform="translate(154 41.14)" d="M24 0 12 20.785H-12L-24 0 -12 -20.785H12Z" fill="currentColor" fill-opacity="0.4138243758742743"/><circle cx="178" cy="41.14" r="3" fill="currentColor"/><path transform="translate(190 61.925)" d="M24 0 12 20.785H-12L-24 0 -12 -20.785H12Z" fill="currentColor" fill-opacity="0.331134716662064"/><circle cx="214" cy="61.925" r="3" fill="currentColor"/><path transform="translate(226 41.14)" d="M24 0 12 20.785H-12L-24 0 -12 -20.785H12Z" fill="currentColor" fill-opacity="0.17752230249289125"/><circle cx="250" cy="41.14" r="3" fill="currentColor"/><path transform="translate(262 61.925)" d="M24 0 12 20.785H-12L-24 0 -12 -20.785H12Z" fill="currentColor" fill-opacity="0.07940079933947142"/><circle cx="286" cy="61.925" r="3" fill="currentColor"/><path transform="translate(10 82.71000000000001)" d="M24 0 12 20.785H-12L-24 0 -12 -20.785H12Z" fill="currentColor" fill-opacity="0.048791506666592405"/><circle cx="34" cy="82.71000000000001" r="3" fill="currentColor"/><path transform="translate(46 103.495)" d="M24 0 12 20.785H-12L-24 0 -12 -20.785H12Z" fill="currentColor" fill-opacity="0.09059162778969487"/><circle cx="70" cy="103.495" r="3" fill="currentColor"/><path transform="translate(82 82.71000000000001)" d="M24 0 12 20.785H-12L-24 0 -12 -20.785H12Z" fill="currentColor" fill-opacity="0.21658213176229232"/><circle cx="106" cy="82.71000000000001" r="3" fill="currentColor"/><path transform="translate(118 103.495)" d="M24 0 12 20.785H-12L-24 0 -12 -20.785H12Z" fill="currentColor" fill-opacity="0.4138243758742743"/><circle cx="142" cy="103.495" r="3" fill="currentColor"/><path transform="translate(154 82.71000000000001)" d="M24 0 12 20.785H-12L-24 0 -12 -20.785H12Z" fill="currentColor" fill-opacity="0.52"/><circle cx="178" cy="82.71000000000001" r="3" fill="currentColor"/><path transform="translate(190 103.495)" d="M24 0 12 20.785H-12L-24 0 -12 -20.785H12Z" fill="currentColor" fill-opacity="0.4138243758742743"/><circle cx="214" cy="103.495" r="3" fill="currentColor"/><path transform="translate(226 82.71000000000001)" d="M24 0 12 20.785H-12L-24 0 -12 -20.785H12Z" fill="currentColor" fill-opacity="0.21658213176229232"/><circle cx="250" cy="82.71000000000001" r="3" fill="currentColor"/><path transform="translate(262 103.495)" d="M24 0 12 20.785H-12L-24 0 -12 -20.785H12Z" fill="currentColor" fill-opacity="0.09059162778969487"/><circle cx="286" cy="103.495" r="3" fill="currentColor"/><path transform="translate(10 124.28)" d="M24 0 12 20.785H-12L-24 0 -12 -20.785H12Z" fill="currentColor" fill-opacity="0.046846832276319646"/><circle cx="34" cy="124.28" r="3" fill="currentColor"/><path transform="translate(46 145.065)" d="M24 0 12 20.785H-12L-24 0 -12 -20.785H12Z" fill="currentColor" fill-opacity="0.07940079933947142"/><circle cx="70" cy="145.065" r="3" fill="currentColor"/><path transform="translate(82 124.28)" d="M24 0 12 20.785H-12L-24 0 -12 -20.785H12Z" fill="currentColor" fill-opacity="0.17752230249289125"/><circle cx="106" cy="124.28" r="3" fill="currentColor"/><path transform="translate(118 145.065)" d="M24 0 12 20.785H-12L-24 0 -12 -20.785H12Z" fill="currentColor" fill-opacity="0.331134716662064"/><circle cx="142" cy="145.065" r="3" fill="currentColor"/><path transform="translate(154 124.28)" d="M24 0 12 20.785H-12L-24 0 -12 -20.785H12Z" fill="currentColor" fill-opacity="0.4138243758742743"/><circle cx="178" cy="124.28" r="3" fill="currentColor"/><path transform="translate(190 145.065)" d="M24 0 12 20.785H-12L-24 0 -12 -20.785H12Z" fill="currentColor" fill-opacity="0.331134716662064"/><circle cx="214" cy="145.065" r="3" fill="currentColor"/><path transform="translate(226 124.28)" d="M24 0 12 20.785H-12L-24 0 -12 -20.785H12Z" fill="currentColor" fill-opacity="0.17752230249289125"/><circle cx="250" cy="124.28" r="3" fill="currentColor"/><path transform="translate(262 145.065)" d="M24 0 12 20.785H-12L-24 0 -12 -20.785H12Z" fill="currentColor" fill-opacity="0.07940079933947142"/><circle cx="286" cy="145.065" r="3" fill="currentColor"/><path transform="translate(10 165.85)" d="M24 0 12 20.785H-12L-24 0 -12 -20.785H12Z" fill="currentColor" fill-opacity="0.04323421455956102"/><circle cx="34" cy="165.85" r="3" fill="currentColor"/><path transform="translate(46 186.635)" d="M24 0 12 20.785H-12L-24 0 -12 -20.785H12Z" fill="currentColor" fill-opacity="0.05861161975922656"/><circle cx="70" cy="186.635" r="3" fill="currentColor"/><path transform="translate(82 165.85)" d="M24 0 12 20.785H-12L-24 0 -12 -20.785H12Z" fill="currentColor" fill-opacity="0.10496093595357409"/><circle cx="106" cy="165.85" r="3" fill="currentColor"/><path transform="translate(118 186.635)" d="M24 0 12 20.785H-12L-24 0 -12 -20.785H12Z" fill="currentColor" fill-opacity="0.17752230249289125"/><circle cx="142" cy="186.635" r="3" fill="currentColor"/><path transform="translate(154 165.85)" d="M24 0 12 20.785H-12L-24 0 -12 -20.785H12Z" fill="currentColor" fill-opacity="0.21658213176229232"/><circle cx="178" cy="165.85" r="3" fill="currentColor"/><path transform="translate(190 186.635)" d="M24 0 12 20.785H-12L-24 0 -12 -20.785H12Z" fill="currentColor" fill-opacity="0.17752230249289125"/><circle cx="214" cy="186.635" r="3" fill="currentColor"/><path transform="translate(226 165.85)" d="M24 0 12 20.785H-12L-24 0 -12 -20.785H12Z" fill="currentColor" fill-opacity="0.10496093595357409"/><circle cx="250" cy="165.85" r="3" fill="currentColor"/><path transform="translate(262 186.635)" d="M24 0 12 20.785H-12L-24 0 -12 -20.785H12Z" fill="currentColor" fill-opacity="0.05861161975922656"/><circle cx="286" cy="186.635" r="3" fill="currentColor"/><path transform="translate(10 207.42000000000002)" d="M24 0 12 20.785H-12L-24 0 -12 -20.785H12Z" fill="currentColor" fill-opacity="0.0409266179853893"/><circle cx="34" cy="207.42000000000002" r="3" fill="currentColor"/><path transform="translate(46 228.205)" d="M24 0 12 20.785H-12L-24 0 -12 -20.785H12Z" fill="currentColor" fill-opacity="0.045332318338356305"/><circle cx="70" cy="228.205" r="3" fill="currentColor"/><path transform="translate(82 207.42000000000002)" d="M24 0 12 20.785H-12L-24 0 -12 -20.785H12Z" fill="currentColor" fill-opacity="0.05861161975922656"/><circle cx="106" cy="207.42000000000002" r="3" fill="currentColor"/><path transform="translate(118 228.205)" d="M24 0 12 20.785H-12L-24 0 -12 -20.785H12Z" fill="currentColor" fill-opacity="0.07940079933947142"/><circle cx="142" cy="228.205" r="3" fill="currentColor"/><path transform="translate(154 207.42000000000002)" d="M24 0 12 20.785H-12L-24 0 -12 -20.785H12Z" fill="currentColor" fill-opacity="0.09059162778969487"/><circle cx="178" cy="207.42000000000002" r="3" fill="currentColor"/><path transform="translate(190 228.205)" d="M24 0 12 20.785H-12L-24 0 -12 -20.785H12Z" fill="currentColor" fill-opacity="0.07940079933947142"/><circle cx="214" cy="228.205" r="3" fill="currentColor"/><path transform="translate(226 207.42000000000002)" d="M24 0 12 20.785H-12L-24 0 -12 -20.785H12Z" fill="currentColor" fill-opacity="0.05861161975922656"/><circle cx="250" cy="207.42000000000002" r="3" fill="currentColor"/><path transform="translate(262 228.205)" d="M24 0 12 20.785H-12L-24 0 -12 -20.785H12Z" fill="currentColor" fill-opacity="0.045332318338356305"/><circle cx="286" cy="228.205" r="3" fill="currentColor"/></svg><div><small>03 &nbsp; / &nbsp; PDF ↗</small><h3>Graphene Synthesis</h3><p>Laser Ablation for Supercapacitors</p></div></article></a></main>
+      <p style="font-size: 0.8rem; opacity: 0.6;">Expected back by 04:00 AM</p></div></aside>
+<header><label>Digital Portfolio</label><h1>Ponrakit L.</h1><div class="row"><p>Materials science &amp; digital fabrication</p><a class="pill" href="https://ponrakit.com/Ponrakit_resume.pdf">View résumé ↗</a></div></header>
+<h2 id="work">Selected projects</h2><main><a href="https://ponrakit.com/เล่มโปรเจคจบการเตรียมแผ่นนำแสงโดยกระบวน_r 2025-05-22.pdf" target="_blank" rel="noopener"><article><svg aria-hidden="true" viewBox="0 0 300 176" stroke="currentColor" fill="none"><g class="art"><path transform="translate(0 0)" d="M34 62 148 13 266 58 151 108Z" fill="currentColor" fill-opacity=".12"/><path transform="translate(0 7)" d="M34 62 148 13 266 58 151 108Z" fill="currentColor" fill-opacity=".12"/><path transform="translate(0 14)" d="M34 62 148 13 266 58 151 108Z" fill="currentColor" fill-opacity=".12"/><path transform="translate(0 21)" d="M34 62 148 13 266 58 151 108Z" fill="currentColor" fill-opacity=".12"/><path transform="translate(0 28)" d="M34 62 148 13 266 58 151 108Z" fill="currentColor" fill-opacity=".12"/><path transform="translate(0 35)" d="M34 62 148 13 266 58 151 108Z" fill="currentColor" fill-opacity=".12"/><path transform="translate(0 42)" d="M34 62 148 13 266 58 151 108Z" fill="currentColor" fill-opacity=".12"/><path transform="translate(0 49)" d="M34 62 148 13 266 58 151 108Z" fill="currentColor" fill-opacity=".12"/><path transform="translate(0 56)" d="M34 62 148 13 266 58 151 108Z" fill="currentColor" fill-opacity=".12"/><path d="M0 26 150 60 300 20M150 60V0" stroke="white"/></g></svg><div><small>01 &nbsp; / &nbsp; Explore ＋</small><h3>Light Guide Plate Fabrication</h3><p>Laser Marking & Nanoparticle Coating</p></div></article></a><a href="https://ponrakit.com/เล่มโปรเจคจบการเตรียมแผ่นนำแสงโดยกระบวน_r 2025-05-22.pdf" target="_blank" rel="noopener"><article><svg aria-hidden="true" viewBox="0 0 300 176" stroke="currentColor" fill="none"><g class="art"><g transform="translate(83 5)"><path d="M-20 35H20M-16 35V128a16 16 0 0032 0V35"/><path fill="currentColor" opacity=".65" d="M-12 70h24V128a12 12 0 01-24 0Z"/><path d="M-16 52h8m-8 10h6m-6 10h8"/></g><g transform="translate(150 -12)"><path d="M-20 35H20M-16 35V128a16 16 0 0032 0V35"/><path fill="currentColor" opacity=".65" d="M-12 87h24V128a12 12 0 01-24 0Z"/><path d="M-16 52h8m-8 10h6m-6 10h8"/></g><g transform="translate(217 5)"><path d="M-20 35H20M-16 35V128a16 16 0 0032 0V35"/><path fill="currentColor" opacity=".65" d="M-12 104h24V128a12 12 0 01-24 0Z"/><path d="M-16 52h8m-8 10h6m-6 10h8"/></g></g></svg><div><small>02 &nbsp; / &nbsp; Explore ＋</small><h3>Chemical Detection System</h3><p>Nitrite & Nitrate Detection via Griess Reagent</p></div></article></a><a href="https://ponrakit.com/เล่มโปรเจคจบการเตรียมแผ่นนำแสงโดยกระบวน_r 2025-05-22.pdf" target="_blank" rel="noopener"><article><svg aria-hidden="true" viewBox="0 0 300 176" stroke="currentColor" fill="none"><g class="art"><path transform="translate(10 -42)" d="M24 0 12 20.785H-12L-24 0 -12 -20.785H12Z" fill="currentColor" fill-opacity="0.0409266179853893"/><circle cx="34" cy="-42" r="3" fill="currentColor"/><path transform="translate(46 -21.215)" d="M24 0 12 20.785H-12L-24 0 -12 -20.785H12Z" fill="currentColor" fill-opacity="0.045332318338356305"/><circle cx="70" cy="-21.215" r="3" fill="currentColor"/><path transform="translate(82 -42)" d="M24 0 12 20.785H-12L-24 0 -12 -20.785H12Z" fill="currentColor" fill-opacity="0.05861161975922656"/><circle cx="106" cy="-42" r="3" fill="currentColor"/><path transform="translate(118 -21.215)" d="M24 0 12 20.785H-12L-24 0 -12 -20.785H12Z" fill="currentColor" fill-opacity="0.07940079933947142"/><circle cx="142" cy="-21.215" r="3" fill="currentColor"/><path transform="translate(154 -42)" d="M24 0 12 20.785H-12L-24 0 -12 -20.785H12Z" fill="currentColor" fill-opacity="0.09059162778969487"/><circle cx="178" cy="-42" r="3" fill="currentColor"/><path transform="translate(190 -21.215)" d="M24 0 12 20.785H-12L-24 0 -12 -20.785H12Z" fill="currentColor" fill-opacity="0.07940079933947142"/><circle cx="214" cy="-21.215" r="3" fill="currentColor"/><path transform="translate(226 -42)" d="M24 0 12 20.785H-12L-24 0 -12 -20.785H12Z" fill="currentColor" fill-opacity="0.05861161975922656"/><circle cx="250" cy="-42" r="3" fill="currentColor"/><path transform="translate(262 -21.215)" d="M24 0 12 20.785H-12L-24 0 -12 -20.785H12Z" fill="currentColor" fill-opacity="0.045332318338356305"/><circle cx="286" cy="-21.215" r="3" fill="currentColor"/><path transform="translate(10 -0.4299999999999997)" d="M24 0 12 20.785H-12L-24 0 -12 -20.785H12Z" fill="currentColor" fill-opacity="0.04323421455956102"/><circle cx="34" cy="-0.4299999999999997" r="3" fill="currentColor"/><path transform="translate(46 20.355)" d="M24 0 12 20.785H-12L-24 0 -12 -20.785H12Z" fill="currentColor" fill-opacity="0.05861161975922656"/><circle cx="70" cy="20.355" r="3" fill="currentColor"/><path transform="translate(82 -0.4299999999999997)" d="M24 0 12 20.785H-12L-24 0 -12 -20.785H12Z" fill="currentColor" fill-opacity="0.10496093595357409"/><circle cx="106" cy="-0.4299999999999997" r="3" fill="currentColor"/><path transform="translate(118 20.355)" d="M24 0 12 20.785H-12L-24 0 -12 -20.785H12Z" fill="currentColor" fill-opacity="0.17752230249289125"/><circle cx="142" cy="20.355" r="3" fill="currentColor"/><path transform="translate(154 -0.4299999999999997)" d="M24 0 12 20.785H-12L-24 0 -12 -20.785H12Z" fill="currentColor" fill-opacity="0.21658213176229232"/><circle cx="178" cy="-0.4299999999999997" r="3" fill="currentColor"/><path transform="translate(190 20.355)" d="M24 0 12 20.785H-12L-24 0 -12 -20.785H12Z" fill="currentColor" fill-opacity="0.17752230249289125"/><circle cx="214" cy="20.355" r="3" fill="currentColor"/><path transform="translate(226 -0.4299999999999997)" d="M24 0 12 20.785H-12L-24 0 -12 -20.785H12Z" fill="currentColor" fill-opacity="0.10496093595357409"/><circle cx="250" cy="-0.4299999999999997" r="3" fill="currentColor"/><path transform="translate(262 20.355)" d="M24 0 12 20.785H-12L-24 0 -12 -20.785H12Z" fill="currentColor" fill-opacity="0.05861161975922656"/><circle cx="286" cy="20.355" r="3" fill="currentColor"/><path transform="translate(10 41.14)" d="M24 0 12 20.785H-12L-24 0 -12 -20.785H12Z" fill="currentColor" fill-opacity="0.046846832276319646"/><circle cx="34" cy="41.14" r="3" fill="currentColor"/><path transform="translate(46 61.925)" d="M24 0 12 20.785H-12L-24 0 -12 -20.785H12Z" fill="currentColor" fill-opacity="0.07940079933947142"/><circle cx="70" cy="61.925" r="3" fill="currentColor"/><path transform="translate(82 41.14)" d="M24 0 12 20.785H-12L-24 0 -12 -20.785H12Z" fill="currentColor" fill-opacity="0.17752230249289125"/><circle cx="106" cy="41.14" r="3" fill="currentColor"/><path transform="translate(118 61.925)" d="M24 0 12 20.785H-12L-24 0 -12 -20.785H12Z" fill="currentColor" fill-opacity="0.331134716662064"/><circle cx="142" cy="61.925" r="3" fill="currentColor"/><path transform="translate(154 41.14)" d="M24 0 12 20.785H-12L-24 0 -12 -20.785H12Z" fill="currentColor" fill-opacity="0.4138243758742743"/><circle cx="178" cy="41.14" r="3" fill="currentColor"/><path transform="translate(190 61.925)" d="M24 0 12 20.785H-12L-24 0 -12 -20.785H12Z" fill="currentColor" fill-opacity="0.331134716662064"/><circle cx="214" cy="61.925" r="3" fill="currentColor"/><path transform="translate(226 41.14)" d="M24 0 12 20.785H-12L-24 0 -12 -20.785H12Z" fill="currentColor" fill-opacity="0.17752230249289125"/><circle cx="250" cy="41.14" r="3" fill="currentColor"/><path transform="translate(262 61.925)" d="M24 0 12 20.785H-12L-24 0 -12 -20.785H12Z" fill="currentColor" fill-opacity="0.07940079933947142"/><circle cx="286" cy="61.925" r="3" fill="currentColor"/><path transform="translate(10 82.71000000000001)" d="M24 0 12 20.785H-12L-24 0 -12 -20.785H12Z" fill="currentColor" fill-opacity="0.048791506666592405"/><circle cx="34" cy="82.71000000000001" r="3" fill="currentColor"/><path transform="translate(46 103.495)" d="M24 0 12 20.785H-12L-24 0 -12 -20.785H12Z" fill="currentColor" fill-opacity="0.09059162778969487"/><circle cx="70" cy="103.495" r="3" fill="currentColor"/><path transform="translate(82 82.71000000000001)" d="M24 0 12 20.785H-12L-24 0 -12 -20.785H12Z" fill="currentColor" fill-opacity="0.21658213176229232"/><circle cx="106" cy="82.71000000000001" r="3" fill="currentColor"/><path transform="translate(118 103.495)" d="M24 0 12 20.785H-12L-24 0 -12 -20.785H12Z" fill="currentColor" fill-opacity="0.4138243758742743"/><circle cx="142" cy="103.495" r="3" fill="currentColor"/><path transform="translate(154 82.71000000000001)" d="M24 0 12 20.785H-12L-24 0 -12 -20.785H12Z" fill="currentColor" fill-opacity="0.52"/><circle cx="178" cy="82.71000000000001" r="3" fill="currentColor"/><path transform="translate(190 103.495)" d="M24 0 12 20.785H-12L-24 0 -12 -20.785H12Z" fill="currentColor" fill-opacity="0.4138243758742743"/><circle cx="214" cy="103.495" r="3" fill="currentColor"/><path transform="translate(226 82.71000000000001)" d="M24 0 12 20.785H-12L-24 0 -12 -20.785H12Z" fill="currentColor" fill-opacity="0.21658213176229232"/><circle cx="250" cy="82.71000000000001" r="3" fill="currentColor"/><path transform="translate(262 103.495)" d="M24 0 12 20.785H-12L-24 0 -12 -20.785H12Z" fill="currentColor" fill-opacity="0.09059162778969487"/><circle cx="286" cy="103.495" r="3" fill="currentColor"/><path transform="translate(10 124.28)" d="M24 0 12 20.785H-12L-24 0 -12 -20.785H12Z" fill="currentColor" fill-opacity="0.046846832276319646"/><circle cx="34" cy="124.28" r="3" fill="currentColor"/><path transform="translate(46 145.065)" d="M24 0 12 20.785H-12L-24 0 -12 -20.785H12Z" fill="currentColor" fill-opacity="0.07940079933947142"/><circle cx="70" cy="145.065" r="3" fill="currentColor"/><path transform="translate(82 124.28)" d="M24 0 12 20.785H-12L-24 0 -12 -20.785H12Z" fill="currentColor" fill-opacity="0.17752230249289125"/><circle cx="106" cy="124.28" r="3" fill="currentColor"/><path transform="translate(118 145.065)" d="M24 0 12 20.785H-12L-24 0 -12 -20.785H12Z" fill="currentColor" fill-opacity="0.331134716662064"/><circle cx="142" cy="145.065" r="3" fill="currentColor"/><path transform="translate(154 124.28)" d="M24 0 12 20.785H-12L-24 0 -12 -20.785H12Z" fill="currentColor" fill-opacity="0.4138243758742743"/><circle cx="178" cy="124.28" r="3" fill="currentColor"/><path transform="translate(190 145.065)" d="M24 0 12 20.785H-12L-24 0 -12 -20.785H12Z" fill="currentColor" fill-opacity="0.331134716662064"/><circle cx="214" cy="145.065" r="3" fill="currentColor"/><path transform="translate(226 124.28)" d="M24 0 12 20.785H-12L-24 0 -12 -20.785H12Z" fill="currentColor" fill-opacity="0.17752230249289125"/><circle cx="250" cy="124.28" r="3" fill="currentColor"/><path transform="translate(262 145.065)" d="M24 0 12 20.785H-12L-24 0 -12 -20.785H12Z" fill="currentColor" fill-opacity="0.07940079933947142"/><circle cx="286" cy="145.065" r="3" fill="currentColor"/><path transform="translate(10 165.85)" d="M24 0 12 20.785H-12L-24 0 -12 -20.785H12Z" fill="currentColor" fill-opacity="0.04323421455956102"/><circle cx="34" cy="165.85" r="3" fill="currentColor"/><path transform="translate(46 186.635)" d="M24 0 12 20.785H-12L-24 0 -12 -20.785H12Z" fill="currentColor" fill-opacity="0.05861161975922656"/><circle cx="70" cy="186.635" r="3" fill="currentColor"/><path transform="translate(82 165.85)" d="M24 0 12 20.785H-12L-24 0 -12 -20.785H12Z" fill="currentColor" fill-opacity="0.10496093595357409"/><circle cx="106" cy="165.85" r="3" fill="currentColor"/><path transform="translate(118 186.635)" d="M24 0 12 20.785H-12L-24 0 -12 -20.785H12Z" fill="currentColor" fill-opacity="0.17752230249289125"/><circle cx="142" cy="186.635" r="3" fill="currentColor"/><path transform="translate(154 165.85)" d="M24 0 12 20.785H-12L-24 0 -12 -20.785H12Z" fill="currentColor" fill-opacity="0.21658213176229232"/><circle cx="178" cy="165.85" r="3" fill="currentColor"/><path transform="translate(190 186.635)" d="M24 0 12 20.785H-12L-24 0 -12 -20.785H12Z" fill="currentColor" fill-opacity="0.17752230249289125"/><circle cx="214" cy="186.635" r="3" fill="currentColor"/><path transform="translate(226 165.85)" d="M24 0 12 20.785H-12L-24 0 -12 -20.785H12Z" fill="currentColor" fill-opacity="0.10496093595357409"/><circle cx="250" cy="165.85" r="3" fill="currentColor"/><path transform="translate(262 186.635)" d="M24 0 12 20.785H-12L-24 0 -12 -20.785H12Z" fill="currentColor" fill-opacity="0.05861161975922656"/><circle cx="286" cy="186.635" r="3" fill="currentColor"/><path transform="translate(10 207.42000000000002)" d="M24 0 12 20.785H-12L-24 0 -12 -20.785H12Z" fill="currentColor" fill-opacity="0.0409266179853893"/><circle cx="34" cy="207.42000000000002" r="3" fill="currentColor"/><path transform="translate(46 228.205)" d="M24 0 12 20.785H-12L-24 0 -12 -20.785H12Z" fill="currentColor" fill-opacity="0.045332318338356305"/><circle cx="70" cy="228.205" r="3" fill="currentColor"/><path transform="translate(82 207.42000000000002)" d="M24 0 12 20.785H-12L-24 0 -12 -20.785H12Z" fill="currentColor" fill-opacity="0.05861161975922656"/><circle cx="106" cy="207.42000000000002" r="3" fill="currentColor"/><path transform="translate(118 228.205)" d="M24 0 12 20.785H-12L-24 0 -12 -20.785H12Z" fill="currentColor" fill-opacity="0.07940079933947142"/><circle cx="142" cy="228.205" r="3" fill="currentColor"/><path transform="translate(154 207.42000000000002)" d="M24 0 12 20.785H-12L-24 0 -12 -20.785H12Z" fill="currentColor" fill-opacity="0.09059162778969487"/><circle cx="178" cy="207.42000000000002" r="3" fill="currentColor"/><path transform="translate(190 228.205)" d="M24 0 12 20.785H-12L-24 0 -12 -20.785H12Z" fill="currentColor" fill-opacity="0.07940079933947142"/><circle cx="214" cy="228.205" r="3" fill="currentColor"/><path transform="translate(226 207.42000000000002)" d="M24 0 12 20.785H-12L-24 0 -12 -20.785H12Z" fill="currentColor" fill-opacity="0.05861161975922656"/><circle cx="250" cy="207.42000000000002" r="3" fill="currentColor"/><path transform="translate(262 228.205)" d="M24 0 12 20.785H-12L-24 0 -12 -20.785H12Z" fill="currentColor" fill-opacity="0.045332318338356305"/><circle cx="286" cy="228.205" r="3" fill="currentColor"/></g></svg><div><small>03 &nbsp; / &nbsp; Explore ＋</small><h3>Graphene Synthesis</h3><p>Laser Ablation for Supercapacitors</p></div></article></a></main>
+<dialog id="viewer" aria-labelledby="projectTitle">
+<button id="closeView" aria-label="Close">×</button><div id="visual"></div>
+<div id="info"><small id="counter"></small><h2 id="projectTitle"></h2><p id="description"></p>
+<div class="row"><a id="paper" class="pill" target="_blank" rel="noopener">Open PDF ↗</a><button id="prev" aria-label="Previous project">←</button><button id="next" aria-label="Next project">→</button></div></div></dialog>
 <section id="career"><h2>Work experience</h2><div><label>Wanflorist · 2022 – Present</label><h3>Store Manager &amp; Digital Specialist</h3><ul><li>Managed digital storefront operations and logistics.</li><li>Implemented inventory management systems.</li><li>Enhanced customer service protocols.</li><li>Oversaw daily operations to ensure efficiency.</li></ul></div></section>
-<section id="contact"><h2>Contact</h2><div><a class="pill" style="display:inline-block" href="mailto:ponrakitt@outlook.co.th">ponrakitt@outlook.co.th ↗</a><p class="row"><a href="https://ponrakitt.site/404">GitHub ↗</a><a href="https://www.linkedin.com/in/ponrakitt-leartrungvichian-470712207/">LinkedIn ↗</a><a href="https://www.instagram.com/o_ak.k.k.k.k.k.k.k.k.k.k.k.k.k/">Instagram ↗</a><span>WeChat · myoaky</span></p></div></section>
-<p>If you have any problems, feel free to ask in the chat on the left. I will answer you.</p><footer>© 2026 Ponrakit. All rights reserved. Designed and created by Ponrakit · Powered by Google Gemini <a href="https://ponrakitt.site/Policy.html">Privacy policy ↗</a></footer><details><summary>Site purpose</summary>This space serves as a professional archive of my works in materials science and digital fabrication. <br><br>
+<section id="contact"><h2>Contact</h2><div><a class="pill" style="display:inline-block" href="https://ponrakit.com/email.html">ponrakitt@outlook.co.th ↗</a><button id="copy" aria-live="polite">Copy email</button><p class="row"><a href="https://ponrakit.com/404">GitHub ↗</a><a href="https://ponrakit.com/linkedin.html">LinkedIn ↗</a><a href="https://ponrakit.com/instagram.html">Instagram ↗</a><span>WeChat · myoaky</span></p></div></section>
+<p>If you have any problems, feel free to ask in the chat on the left. I will answer you.</p><div class="tools"><time id="datetime"></time>  <div id="event-widget">
+    <i id="event-icon" class="fas fa-calendar-alt"></i>
+    <span id="event-timer-text">Loading...</span>
+  </div></div><footer>© 2026 Ponrakit. All rights reserved. Designed and created by Ponrakit <a href="https://ponrakit.com/Policy.html">Privacy policy ↗</a></footer><details><summary>Site purpose</summary>This space serves as a professional archive of my works in materials science and digital fabrication. <br><br>
         1. Showcasing Research Portfolio<br>
         2. Streamlined Resume Access<br>
         3. Direct Communication Channel<br><br>
-                <strong>Note:</strong> We collect visitor data via tawk.to. You can read more information <a href="https://ponrakitt.site/Policy.html" target="_blank" style="color: inherit; text-decoration: underline;">here</a>.</details><script>
-    const eventConfig = {
-      name: "National Labor Day",     // ชื่อเทศกาล
-      targetDate: "05-01",     // วันที่ (เดือน-วัน)
-      icon: "fa-solid fa-screwdriver-wrench",    // ไอคอน (เช่น fas fa-heart, fas fa-gift)
-      color: "#B7410E"         // สีธีม (Hex Code)
-    };    function updateDateTime() {
-      const now = new Date();
-      document.getElementById('datetime').innerText = now.toLocaleDateString('en-US', {
-        weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'
-      });
-    }
-    setInterval(updateDateTime, 1000);
-    updateDateTime();    // --- Event Widget Timer ---
-    function updateEventWidget() {
-      const widget = document.getElementById('event-widget');
-      const icon = document.getElementById('event-icon');
-      const text = document.getElementById('event-timer-text');
-      
-      if(widget && icon) {
-        icon.className = eventConfig.icon;
-        icon.style.color = eventConfig.color;
-        widget.style.border = `1px solid ${eventConfig.color}40`; 
-        widget.style.background = `${eventConfig.color}10`; 
-      }
-
-      const now = new Date();
-      const currentYear = now.getFullYear();
-      const [month, day] = eventConfig.targetDate.split('-');
-      let target = new Date(currentYear, parseInt(month) - 1, parseInt(day));
-      if (now.getTime() > target.getTime() + (24*60*60*1000)) target.setFullYear(currentYear + 1);
-      
-      const diff = target - now;
-      const isToday = now.getDate() == parseInt(day) && now.getMonth() == (parseInt(month)-1);
-
-      if (isToday) {
-         text.innerText = `Happy ${eventConfig.name}!`;
-      } else {
-         const d = Math.floor(diff / (1000*60*60*24));
-         const h = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
-         text.innerText = `${eventConfig.name}: ${d}d ${h}h left`;
-      }
-    }
-    setInterval(updateEventWidget, 60000);
-    updateEventWidget();
-const el=id=>document.getElementById(id),audio=el('lofiAudio'),files=el('tracks'),statusLine=el('song')
-let idx=0
-function loadSong(){
- if(!files.files.length){files.click();return}
- if(audio.src)URL.revokeObjectURL(audio.src)
- audio.src=URL.createObjectURL(files.files[idx])
- statusLine.textContent=files.files[idx].name
+                <strong>Note:</strong> We collect visitor data via tawk.to. You can read more information <a href="https://ponrakit.com/Policy.html" target="_blank" style="color: inherit; text-decoration: underline;">here</a>.</details><script>
+    // Annual dates in Thailand. Add entries as [month, day, label, icon].
+const events=[
+ [1,1,"New Year","star"],
+ [2,14,"Valentine’s Day","heart"],
+ [4,13,"Songkran","water"],
+ [5,1,"National Labor Day","screwdriver-wrench"],
+ [8,12,"Mother’s Day","heart"],
+ [10,31,"Halloween","ghost"],
+ [12,5,"Father’s Day","heart"],
+ [12,25,"Christmas","gift"],
+ [12,31,"New Year’s Eve","champagne-glasses"]
+]
+function nextEvent(now){
+ const local=now+7*3600000
+ const date=new Date(local),year=date.getUTCFullYear()
+ const midnight=Date.UTC(year,date.getUTCMonth(),date.getUTCDate())
+ const choices=events.map(([month,day,name,icon])=>{
+  let when=Date.UTC(year,month-1,day)
+  if(when<midnight)when=Date.UTC(year+1,month-1,day)
+  return {when,name,icon}
+ })
+ const {when,name,icon}=choices.sort((a,b)=>a.when-b.when)[0]
+ const minutes=Math.ceil((when-local)/60000)
+ const greeting=name==="Christmas"?"Merry Christmas!":"Happy "+name+"!"
+ const text=when===midnight?greeting:name+" · "+Math.floor(minutes/1440)+"d "+Math.floor(minutes%1440/60)+"h "+minutes%60+"m"
+ return {text,icon,today:when===midnight}
 }
-files.onchange=()=>{idx=0;if(files.files.length)loadSong()}
-function playSong(){audio.play().catch(()=>statusLine.textContent='Unable to play this file')}
-el('playPauseBtn').onclick=()=>{if(!audio.src)return files.click();if(audio.paused)playSong();else audio.pause()}
-audio.onplay=()=>el('playPauseBtn').textContent='Pause'
-audio.onpause=()=>el('playPauseBtn').textContent='Play'
-audio.onended=el('nextTrack').onclick=()=>{if(!files.files.length)return files.click();idx=(idx+1)%files.files.length;loadSong();playSong()}
-audio.volume=.1
-el('volumeSlider').oninput=e=>{audio.volume=+e.target.value;audio.muted=false;el('toggleMute').textContent='Mute'}
-el('toggleMute').onclick=()=>{audio.muted=!audio.muted;el('toggleMute').textContent=audio.muted?'Unmute':'Mute'}
+function refresh(){
+ const now=new Date()
+ const event=nextEvent(now.getTime())
+ document.getElementById("event-timer-text").innerText=event.text
+ document.getElementById("event-icon").className="fa-solid fa-"+event.icon
+ document.getElementById("datetime").innerText=now.toLocaleString("en-GB",{timeZone:"Asia/Bangkok",weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})+" ICT"
+}
+refresh()
+setInterval(refresh,1000)
+const el=id=>document.getElementById(id)
+const theme=el('theme')
+function setTheme(dark){
+ document.documentElement.classList.toggle('dark',dark)
+ theme.textContent=dark?'☀':'◐'
+ theme.setAttribute('aria-pressed',String(dark))
+}
+try{setTheme(localStorage.getItem('portfolioTheme')==='dark')}catch{setTheme(false)}
+theme.onclick=()=>{
+ const dark=!document.documentElement.classList.contains('dark')
+ setTheme(dark)
+ try{localStorage.setItem('portfolioTheme',dark?'dark':'light')}catch{}
+}
+function progress(){el('progress').style.transform='scaleX('+Math.min(1,Math.max(0,scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)))+')'}
+addEventListener('scroll',progress,{passive:true})
+addEventListener('resize',progress)
+progress()
+if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
+ if(entry.isIntersecting){entry.target.animate?.([{opacity:0,transform:'translateY(18px)'},{opacity:1,transform:'none'}],{duration:570,easing:'ease-out'});observer.unobserve(entry.target)}
+ }))
+ document.querySelectorAll('article,section').forEach(node=>observer.observe(node))
+}
 function maintenance(){
  const now=new Date(),end=new Date()
  end.setHours(4,0,0,0)
@@ -90,6 +185,59 @@ function maintenance(){
 }
 maintenance();setInterval(maintenance,1000)
 
+
+;(()=>{
+document.querySelectorAll('nav a').forEach(a=>a.onclick=e=>{if(location.protocol==='file:'){e.preventDefault();document.querySelector(a.hash).scrollIntoView()}})
+const by=id=>document.getElementById(id),cards=[...document.querySelectorAll('main a')],view=by('viewer')
+const motion=()=>!matchMedia('(prefers-reduced-motion: reduce)').matches
+let current=0
+function show(i){
+ current=(i+cards.length)%cards.length
+ const card=cards[current]
+ by('visual').replaceChildren(card.querySelector('svg').cloneNode(true))
+ by('counter').textContent=(current+1)+' / '+cards.length
+ by('projectTitle').textContent=card.querySelector('h3').textContent
+ by('description').textContent=card.querySelector('p').textContent
+ by('paper').href=card.href
+ if(!view.open)view.showModal()
+ if(motion())by('visual').animate?.([{opacity:.3,transform:'scale(.94)'},{opacity:1,transform:'none'}],{duration:340})
+}
+cards.forEach((card,i)=>{
+ card.setAttribute('aria-haspopup','dialog')
+ card.onclick=e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||!view.showModal)return;e.preventDefault();show(i)}
+ card.onpointermove=e=>{
+ if(e.pointerType!=='mouse'||!motion())return
+ const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height
+ for(const [k,v] of Object.entries({rx:(.5-y)*9+'deg',ry:(x-.5)*10+'deg',x:x*100+'%',y:y*100+'%'}))card.style.setProperty('--'+k,v)
+ }
+})
+by('closeView').onclick=()=>view.close()
+by('prev').onclick=()=>show(current-1)
+by('next').onclick=()=>show(current+1)
+view.onkeydown=e=>{if(e.key==='ArrowLeft')show(current-1);if(e.key==='ArrowRight')show(current+1)}
+view.onclick=e=>{if(e.target===view)view.close()}
+let start
+view.ontouchstart=e=>start=e.touches[0]
+view.ontouchend=e=>{if(!start)return;const t=e.changedTouches[0],dx=t.clientX-start.clientX;if(Math.abs(dx)>Math.max(55,Math.abs(t.clientY-start.clientY)))show(current+(dx<0?1:-1));start=null}
+by('copy').onclick=async()=>{
+ const email='ponrakitt@outlook.co.th'
+ try{await navigator.clipboard.writeText(email);by('copy').textContent='Copied ✓';setTimeout(()=>by('copy').textContent='Copy email',1800)}
+ catch{prompt('Copy email',email)}
+}
+let last=''
+function celebrate(){
+ const now=Date.now(),day=Math.floor((now+25200000)/86400000)
+ if(!motion()||last===day||!nextEvent(now).today||document.hidden||!document.body.animate)return
+ last=day
+ for(let i=0;i<36;i++){
+ const dot=document.createElement('span')
+ dot.style.cssText='position:fixed;z-index:8;pointer-events:none;top:-14px;width:6px;height:10px;border-radius:3px;left:'+Math.random()*100+'%;background:'+['#78adff','#bc9aff','#f6bd59','#64ceb7'][i%4]
+ document.body.append(dot)
+ dot.animate([{transform:'translateY(0)'},{transform:'translate('+ (Math.random()*160-80)+'px,95vh) rotate(540deg)',opacity:0}],{duration:1900+Math.random()*1400,delay:Math.random()*500}).onfinish=()=>dot.remove()
+ }
+}
+celebrate();setInterval(celebrate,15000)
+})()
 </script>
   <!--Start of Tawk.to Script-->
 <script type="text/javascript">
