@@ -131,6 +131,16 @@ html[data-fest] main a:nth-child(2){--tint:var(--mist)}
 #festivalBadge:empty{display:none}
 body,body *{-webkit-user-select:none;user-select:none}
 body :is(input,textarea,[role="textbox"],[contenteditable="true"]),body :is([contenteditable="true"],[role="textbox"]) *{-webkit-user-select:text;user-select:text}
+
+#career .timeline{min-width:0;padding-left:7px}
+.job{position:relative;padding:0 0 38px 24px;border-left:1px solid var(--line)}
+.job:last-child{padding-bottom:0;border-color:transparent}
+.job:before{content:"";position:absolute;left:-6px;top:6px;width:11px;height:11px;border-radius:50%;background:var(--muted)}
+.job:first-child:before{background:var(--blue);box-shadow:0 0 0 5px color-mix(in srgb,var(--blue) 12%,transparent)}
+.job time{font-size:14px;color:var(--blue);font-weight:600}
+.job p{font-size:15px;margin-top:5px}
+.job .skills{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.skills span{background:var(--wash);padding:6px 12px;font-size:13px;border-radius:22px}
 </style></head><body><div id="progress"></div><nav><b>PL<span>.</span></b><a href="https://ponrakit.com/#work">Projects</a><a href="https://ponrakit.com/#career">Experience</a><a href="https://ponrakit.com/#contact">Contact ↘</a><button id="theme" aria-label="Dark mode" title="Toggle theme">◐</button></nav><aside hidden id="maintenanceModal">    <div class="modal-content">
       <h2>System Maintenance</h2>
       <p>Weekly update in progress.</p>
@@ -142,7 +152,13 @@ body :is(input,textarea,[role="textbox"],[contenteditable="true"]),body :is([con
 <button id="closeView" aria-label="Close">×</button><div id="visual"></div>
 <div id="info"><small id="counter"></small><h2 id="projectTitle"></h2><p id="description"></p>
 <div class="row"><a id="paper" class="pill" target="_blank" rel="noopener">Open PDF ↗</a><button id="prev" aria-label="Previous project">←</button><button id="next" aria-label="Next project">→</button></div></div></dialog>
-<section id="career"><h2>Work experience</h2><div><label>Wanflorist · 2022 – Present</label><h3>Store Manager &amp; Digital Specialist</h3><ul><li>Managed digital storefront operations and logistics.</li><li>Implemented inventory management systems.</li><li>Enhanced customer service protocols.</li><li>Oversaw daily operations to ensure efficiency.</li></ul></div></section>
+<section id="career"><h2>Work experience</h2><div class="timeline">
+<div class="job"><time datetime="2026-05">May 2026</time> – Present
+<h3>Failure Analysis Engineer</h3>
+<strong>Inventec Electronics (Thailand) Co.,Ltd. (EBG)</strong>
+<p>Full-time · On-site · Samut Prakan, Thailand</p>
+<div class="skills"><span>Analytical Skills</span><span>Dye Stain Analysis</span></div></div>
+<div class="job"><time datetime="2022">2022</time> – Present<br><strong>Wanflorist</strong><h3>Store Manager &amp; Digital Specialist</h3><ul><li>Managed digital storefront operations and logistics.</li><li>Implemented inventory management systems.</li><li>Enhanced customer service protocols.</li><li>Oversaw daily operations to ensure efficiency.</li></ul></div></div></section>
 <section id="contact"><h2>Contact</h2><div><a class="pill" style="display:inline-block" href="https://ponrakit.com/email.html">ponrakitt@outlook.co.th ↗</a><button id="copy" aria-live="polite">Copy email</button><p class="row"><a href="https://ponrakit.com/404">GitHub ↗</a><a href="https://ponrakit.com/linkedin.html">LinkedIn ↗</a><a href="https://ponrakit.com/instagram.html">Instagram ↗</a><span>WeChat · myoaky</span></p></div></section>
 <p>If you have any problems, feel free to ask in the chat on the left. I will answer you.</p><div class="tools"><time id="datetime"></time>  <div id="event-widget">
     <i id="event-icon" class="fas fa-calendar-alt"></i>
